@@ -2,11 +2,13 @@
 
 ## Navigation and folders
 
-The top-right three-dot menu contains **Settings** and **About**. About includes the version, build date, creator and an accent-colored License text link. Its stacked layout fits on the Odin without scrolling.
+The top-right three-dot menu contains **Settings**, **About**, and **Report an issue**, in that order. About includes the version, build date, creator and an accent-colored License text link. About uses a fixed, non-scrolling stacked layout.
 
 In Settings > Backup preferences, **Choose backup folder** sets the shared folder used for new backups and the Restore list. The selected folder is shown below Choose backup folder and survives app restart. **Allow internal-storage** appears only when all-files access is missing or revoked. It opens Android’s permission page needed for root scripts, and hides again when permission is granted. Settings refreshes when you return to Raven.
 
-The accent picker combines a hue/saturation wheel, hexadecimal input, and Red/Green/Blue sliders (0–255). All controls update the preview together. Presets are System Control orange (`#FF8000`), App Control red (`#FB0B24`), Gamepad blue (`#0070CC`), purple (`#8000FF`), yellow (`#FFFF00`), and white (`#FFFFFF`). **Default** restores Raven Backup green. **Cancel** discards picker edits; **Apply** saves them. There is no separate brightness slider.
+Settings > Theme has a **Dark mode** switch and a **Follow system** checkbox. Follow system disables the manual switch. The accent button uses the current accent. Existing light/dark/system preferences are retained.
+
+The accent picker combines a hue/saturation wheel, hexadecimal input, Red/Green/Blue sliders and numeric fields (0-255). All controls update the preview together. Five approved presets use the other Raven defaults: App Control red (`#FB0B24`), Gamepad blue (`#0070CC`), System Control orange (`#FF8000`), Boot Animation gold (`#F2C94C`), and Stick Control purple (`#A875F5`). A sixth equal slot is reserved until that app identity is confirmed; no filler color is assigned. **Default** selects Raven Backup green in the draft. **Cancel** discards all picker edits, including Default; **Apply** saves the selected color. The footer puts Cancel on the left and Default then Apply on the right. There is no brightness slider.
 
 ## Backup
 
@@ -67,7 +69,7 @@ New backups record framework and vendor fingerprints separately from the adverti
 
 ## Advanced tools
 
-The Advanced card in Settings starts collapsed. Tap its header or chevron to expand or hide the tools. Each filled accent button has a description directly below it.
+The Advanced card in Settings starts collapsed. Tap its header or chevron to expand or hide the tools. Seven matching neutral buttons occupy two equal columns, with a short description below each button. The final Purge button keeps its half-row width.
 
 - **Rerun Guided Setup:** opens setup again to check storage, root access and backup/restore with the disposable helper app. Checks start when you press Run checks.
 - **Verify backup folder:** checks root access, validates all archives on demand and reports failures without stopping at the first, and checks read/write/rename/delete using its own temporary file. It does not restore app data.

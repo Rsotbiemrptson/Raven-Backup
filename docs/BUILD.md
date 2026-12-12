@@ -14,6 +14,8 @@ $env:ANDROID_SDK_ROOT = 'C:\Android\Sdk'
 
 The script creates a locally signed APK at `dist/RavenBackup-local.apk`. It generates a development key under ignored `.local/` on the first local build. This local key/password is for development only; do not use it for public release signing.
 
+For app builds, the script generates `BuildInfo.java` in the private build directory. About shows that build's Eastern calendar date (`yyyy-MM-dd`), calculated from UTC with the Eastern time-zone rules; no manually maintained date is compiled from `src/`.
+
 A flat toolchain layout is also supported through `-Toolchain`: `Java/`, `Android-Build-Tools/`, and `Android-SDK/platforms/android-35/android.jar` under one directory.
 
 ```powershell

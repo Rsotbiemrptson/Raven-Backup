@@ -1,5 +1,21 @@
 # Validation and development testing
 
+## Unreleased 1.8.1 appearance candidate — December 12, 2026
+
+Visual smoke checks were completed on the Odin 3 (Android 15, 1080 x 1920, density 369) on December 12. The installed 1.8.1/code 39 APK matched SHA-256 `7745596c6df3497c798963fc31b808aba88fcd8b07c2ef744c80b1a87fce12e6`. Portrait/landscape Backup, Restore, Settings, menu, picker and About were checked, including Light/Dark, Follow system, custom accent, numeric input and keyboard behavior. Search-field tint, portrait utility-label clipping and picker footer clipping with the keyboard were found and corrected before retesting. This is visual evidence only; the earlier 1.8.0 functional acceptance does not automatically apply to 1.8.1. No live backup/restore, deletion or setup checks were run.
+
+Visual coverage checklist for this candidate and future retests:
+
+- Full-height sidebar behind both system bars; safe controls, keyboard spacing, stable tabs, and usable compact footer/list space.
+- Cards, sidebar, overflow button and popup fills match. Secondary actions match inactive tabs. Toggle tracks match the page; off/disabled thumbs use the neutral fill and enabled/on thumbs use the accent.
+- Dark mode switches correctly; Follow system disables it without hiding its label. Existing theme/accent settings survive navigation, restart and rotation. Idle guided setup reloads appearance on configuration changes; active checks must not be interrupted by recreation.
+- Overflow shows Settings, About, Report an issue as neutral text within one accent-outlined rounded frame. Check outside dismissal and no individual menu outlines.
+- Picker wheel, RGB sliders/numeric fields, hex input and preview stay synchronized. Try empty/out-of-range numeric input, bright/dark accents, Default then Cancel, Default then Apply, keyboard fit and rotation. Cancel stays left; Default/Apply stay right. Five approved other-app presets occupy a six-slot row; the sixth identity remains unconfirmed and blank.
+- About starts with its icon, title and version. Check description, actual build date, License link, Close at lower right, outside dismissal, no scrolling/bounce, and matching full-license width/style. The shared final outer height still needs measurement/owner acceptance.
+- Check equal Advanced columns including the final Purge button, 44 dp peer actions, descriptions, conditional permission neighbors, selection toggles and locked encrypted-backup wording.
+
+Backup/restore, encryption, scheduling and storage-policy follow-ups remain separate. Guided-setup/operation dialogs, revoked-permission transitions, other navigation-bar modes, launcher-mask variants, font scaling and other devices remain unverified in this visual session. The sixth preset identity and shared family About-height acceptance remain open. Original dark/green appearance and auto-rotation were restored; existing folders, backups and schedules were retained.
+
 ## Version 1.7.4 — November 18, 2026
 
 Exact signed APK SHA-256: `b71379a5e5790b83c2e8bb2af50dafb64101624d8d703676c93217048c473299`, code 37, Odin 3 / Android 15 / SELinux Permissive. The installed APK matched the staged build. Eleven host suites plus settings and external/scoped TAR parser tests passed. On the exact build, disposable tests passed:

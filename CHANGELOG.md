@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.1 — shared Raven appearance (December 12, 2026)
+
+- Keep the sidebar full-height in portrait and landscape with safe system-bar/content insets and top branding.
+- Match card, sidebar and popup surfaces; use consistent secondary buttons and page-colored toggle tracks with accent thumbs.
+- Add Dark mode and Follow system controls, a dynamically outlined overflow menu and matching About/license dialogs.
+- Add numeric RGB entry, approved other-app presets and a draft-only Default action, with Cancel left and Default/Apply right. A sixth identity remains unconfirmed.
+- Generate About's Eastern build date during compilation, keep the final Advanced action half-width and label locked encrypted backups clearly.
+- Fix search-field tint, clipped portrait utility labels and picker actions being covered by the keyboard.
+- Verify the approved signed build's layout on Odin 3 in portrait/landscape, Light/Dark, Follow system, custom accent and keyboard states. Backup/restore engines and formats are unchanged; full functional suites were not rerun for this visual patch.
+
 ## 1.8.0 — backup safeguards and optional encryption (November 24, 2026)
 
 - Add operation stages, transfer bytes/rate and estimated time where size is known.

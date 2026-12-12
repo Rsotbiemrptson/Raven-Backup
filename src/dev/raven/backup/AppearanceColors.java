@@ -2,6 +2,14 @@ package dev.raven.backup;
 /** Contrast helpers use opaque sRGB colors. */
 final class AppearanceColors {
  static final int DEFAULT_ACCENT=0xff64C895;
+ // December 12 shared roles: cards/popups match the sidebar, not secondary buttons.
+ static int page(boolean light){return light?0xffF5F5F8:0xff131519;}
+ static int surface(boolean light){return light?0xffE9EAF0:0xff1F2228;}
+ static int secondary(boolean light){return light?0xffFFFFFF:0xff272B32;}
+ static int text(boolean light){return light?0xff20232B:0xffF1F2F6;}
+ static int muted(boolean light){return light?0xff586171:0xffA9B0BC;}
+ static final int[] OTHER_APP_ACCENTS={0xffFB0B24,0xff0070CC,0xffFF8000,0xffF2C94C,0xffA875F5};
+ static final String[] OTHER_APP_NAMES={"Raven App Control","Raven Gamepad","Raven System Control","Raven Boot Animation","Raven Stick Control"};
  static double channel(int c){double n=c/255.0;return n<=0.04045?n/12.92:Math.pow((n+0.055)/1.055,2.4);}
  static double luminance(int c){return .2126*channel((c>>16)&255)+.7152*channel((c>>8)&255)+.0722*channel(c&255);}
  static double contrast(int a,int b){double x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}

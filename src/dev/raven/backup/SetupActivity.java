@@ -16,7 +16,7 @@ import java.io.*;
 /** First-launch setup. Only Android's folder and permission decisions need user input. */
 public final class SetupActivity extends Activity {
  static final int FOLDER=40,STORAGE=41,HELPER=42,SIZES=43;
- int bg,card,text,muted,accent,ink;boolean light,busy,requested,sizeAccessSkipped;String error="",stage="",report="";
+ int bg,card,secondary,text,muted,accent,ink;boolean light,busy,requested,sizeAccessSkipped;String error="",stage="",report="";
  SharedPreferences flow;LinearLayout body,actions;Uri tree;
  AlertDialog testingPopup,completionPopup;TextView testingMessage;
  static SharedPreferences mainPrefs(Context c){return c.getSharedPreferences("MainActivity",0);}
@@ -34,27 +34,27 @@ public final class SetupActivity extends Activity {
  TextView label(String value,int size,int color){TextView v=new TextView(this);v.setText(value);v.setTextSize(size);v.setTextColor(color);return v;}
  void add(LinearLayout parent,View v,int height){parent.addView(v,new LinearLayout.LayoutParams(-1,height<0?height:dp(height)));}
  void gap(LinearLayout parent,int height){add(parent,new View(this),height);}
- void button(String value,boolean strong,Runnable action){Button v=new Button(this);v.setText(value);v.setAllCaps(false);v.setTextSize(15);v.setTextColor(strong?ink:text);v.setBackground(shape(strong?accent:card,22));v.setStateListAnimator(null);v.setPadding(dp(16),dp(8),dp(16),dp(8));v.setOnClickListener(ignored->{if(!busy)action.run();});add(actions,v,48);gap(actions,8);}
+ void button(String value,boolean strong,Runnable action){Button v=new Button(this);v.setText(value);v.setAllCaps(false);v.setTextSize(14);v.setTextColor(strong?ink:text);v.setBackground(shape(strong?accent:secondary,24));v.setStateListAnimator(null);v.setMinHeight(0);v.setMinimumHeight(0);v.setPadding(dp(16),dp(9),dp(16),dp(9));v.setOnClickListener(ignored->{if(!busy)action.run();});add(actions,v,44);gap(actions,8);}
  @Override public void onCreate(Bundle saved){
   SharedPreferences appearance=getSharedPreferences("appearance",0);String mode=appearance.getString("mode","dark");light=mode.equals("light")||(mode.equals("system")&&(getResources().getConfiguration().uiMode&48)!=32);
   setTheme(getResources().getIdentifier(light?"RavenThemeLight":"RavenTheme","style",getPackageName()));super.onCreate(saved);
-  bg=Color.parseColor(light?"#F5F5F8":"#131519");card=Color.parseColor(light?"#FFFFFF":"#272B32");text=Color.parseColor(light?"#20232B":"#F1F2F6");muted=Color.parseColor(light?"#586171":"#A9B0BC");accent=appearance.getInt("accent",AppearanceColors.DEFAULT_ACCENT)|0xff000000;ink=AppearanceColors.ink(accent);
+  bg=AppearanceColors.page(light);card=AppearanceColors.surface(light);secondary=AppearanceColors.secondary(light);text=AppearanceColors.text(light);muted=AppearanceColors.muted(light);accent=appearance.getInt("accent",AppearanceColors.DEFAULT_ACCENT)|0xff000000;ink=AppearanceColors.ink(accent);
   getWindow().setStatusBarColor(bg);getWindow().setNavigationBarColor(bg);getWindow().getDecorView().setSystemUiVisibility(light?View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR:0);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
   flow=getSharedPreferences("setup-flow",0);requested=false;flow.edit().putBoolean("requested",false).apply();tree=folder(this);
   if(flow.getBoolean("running",false)){requested=false;flow.edit().putBoolean("requested",false).apply();error="Setup was interrupted. Recover a pending restore first. If a test app remains afterward, remove it below, then retry.";}
   if(saved!=null){sizeAccessSkipped=saved.getBoolean("sizeAccessSkipped",false);if(!saved.getString("error","").isEmpty())error=saved.getString("error");}render();
  }
  @Override protected void onResume(){super.onResume();tree=folder(this);if(!busy){render();if(flow.getBoolean("completionPending",false)&&checksReady(this))showCompletion();}}
- @Override public void onConfigurationChanged(android.content.res.Configuration config){super.onConfigurationChanged(config);render();}
+ @Override public void onConfigurationChanged(android.content.res.Configuration config){super.onConfigurationChanged(config);if(busy)render();else recreate();}
  @Override protected void onSaveInstanceState(Bundle saved){super.onSaveInstanceState(saved);saved.putString("error",error);saved.putBoolean("sizeAccessSkipped",sizeAccessSkipped);}
  @Override public void onBackPressed(){if(busy){Toast.makeText(this,"Setup checks are still running.",Toast.LENGTH_SHORT).show();return;}if(ready(this))super.onBackPressed();else moveTaskToBack(true);}
  boolean helperInstalled(){try{getPackageManager().getPackageInfo(SetupCheck.PACKAGE,0);return true;}catch(PackageManager.NameNotFoundException absent){return false;}}
- void step(String title,String detail,boolean done){LinearLayout section=column();section.setPadding(dp(16),dp(12),dp(16),dp(12));section.setBackground(shape(card,16));TextView heading=label((done?"✓  ":"")+title,17,text);heading.setTypeface(null,Typeface.BOLD);add(section,heading,-2);gap(section,4);add(section,label(detail,13,muted),-2);add(body,section,-2);gap(body,10);}
+ void step(String title,String detail,boolean done){LinearLayout section=column();section.setPadding(dp(18),dp(14),dp(18),dp(14));section.setBackground(shape(card,18));TextView heading=label((done?"✓  ":"")+title,17,text);heading.setTypeface(null,Typeface.BOLD);add(section,heading,-2);gap(section,4);add(section,label(detail,13,muted),-2);add(body,section,-2);gap(body,12);}
  void render(){
   if(isFinishing()||isDestroyed())return;
-  LinearLayout root=column();root.setPadding(dp(22),dp(14),dp(22),dp(12));root.setBackgroundColor(bg);setContentView(root);
+  LinearLayout root=column();root.setPadding(dp(22),dp(16),dp(22),dp(12));root.setBackgroundColor(bg);setContentView(root);
   LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);ImageView icon=new ImageView(this);icon.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));icon.setContentDescription("Raven Backup");header.addView(icon,new LinearLayout.LayoutParams(dp(42),dp(42)));
-  TextView title=label(checksReady(this)?"Setup complete":"Raven Backup setup",23,text);title.setTypeface(null,Typeface.BOLD);title.setPadding(dp(12),0,0,0);header.addView(title);add(root,header,-2);gap(root,12);
+  TextView title=label(checksReady(this)?"Setup complete":"Raven Backup setup",25,text);title.setTypeface(null,Typeface.BOLD);title.setPadding(dp(12),0,0,0);header.addView(title);add(root,header,-2);gap(root,12);
   ScrollView scroll=new ScrollView(this);scroll.setFillViewport(false);body=column();scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
   boolean folderReady=hasFolder(this,tree),storage=Environment.isExternalStorageManager(),verified=checksReady(this),sizes=BackupEngine.canReadSizes(this);
   add(body,label("Choose a backup folder and allow storage access. App-size access is optional. Checks start only when you press Run checks.",14,muted),-2);gap(body,12);
@@ -62,11 +62,11 @@ public final class SetupActivity extends Activity {
   step("1. Backup folder",folderReady?BackupEngine.folderName(tree):"Choose an existing backup folder or create a dedicated one.",folderReady);
   step("2. Storage access",storage?"Internal-storage scripts are allowed.":"Allow access so Raven can create its backup scripts.",storage);
   step("3. App sizes (optional)",sizes?"Usage access is allowed. Raven can use Android’s app sizes to help prepare and order backups.":sizeAccessSkipped?"Skipped. Raven will count files instead. You can enable app-size access later in Settings → Backup preferences.":"Allow Usage access to help Raven estimate other apps’ sizes. You can skip this; Raven will count files instead. This is separate from required storage access.",sizes);
-  LinearLayout contents=column();contents.setPadding(dp(16),dp(12),dp(16),dp(12));contents.setBackground(shape(card,16));add(contents,label("4. Backup contents",17,text),-2);
+  LinearLayout contents=column();contents.setPadding(dp(18),dp(14),dp(18),dp(14));contents.setBackground(shape(card,18));add(contents,label("4. Backup contents",17,text),-2);
   add(contents,label("Choose app-storage folders to include. These choices also appear in Backup preferences. Missing and empty folders are skipped.",13,muted),-2);
-  for(int i=0;i<ExternalScopes.KEYS.length;i++){final String key=ExternalScopes.KEYS[i];android.widget.Switch option=new android.widget.Switch(this);option.setText(ExternalScopes.LABELS[i]);option.setTextColor(text);option.setTextSize(14);option.setPadding(0,dp(6),0,dp(6));option.setChecked(RestorePreferences.prefs(this).getBoolean(key,true));option.setEnabled(!busy);option.setThumbTintList(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{accent,muted}));option.setTrackTintList(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{android.graphics.Color.argb(100,android.graphics.Color.red(accent),android.graphics.Color.green(accent),android.graphics.Color.blue(accent)),card}));option.setOnCheckedChangeListener((button,checked)->RestorePreferences.prefs(this).edit().putBoolean(key,checked).apply());add(contents,option,-2);}
-  add(body,contents,-2);gap(body,10);
-  if(!busy){TextView connection=label("Root connection: "+RootBridge.name()+" · Change",14,AppearanceColors.readable(accent,card));connection.setPadding(dp(16),dp(12),dp(16),dp(12));connection.setBackground(shape(card,16));connection.setOnClickListener(v->RootConnections.choose(this,this::render));add(body,connection,-2);gap(body,10);}
+  for(int i=0;i<ExternalScopes.KEYS.length;i++){final String key=ExternalScopes.KEYS[i];android.widget.Switch option=new android.widget.Switch(this);option.setText(ExternalScopes.LABELS[i]);option.setTextColor(text);option.setTextSize(14);option.setPadding(0,dp(6),0,dp(6));option.setChecked(RestorePreferences.prefs(this).getBoolean(key,true));option.setEnabled(!busy);AppearanceWidgets.styleSwitch(option,bg,secondary,accent);option.setOnCheckedChangeListener((button,checked)->RestorePreferences.prefs(this).edit().putBoolean(key,checked).apply());add(contents,option,-2);}
+  add(body,contents,-2);gap(body,12);
+  if(!busy){TextView connection=label("Root connection: "+RootBridge.name()+" · Change",14,AppearanceColors.readable(accent,card));connection.setPadding(dp(18),dp(14),dp(18),dp(14));connection.setBackground(shape(card,18));connection.setOnClickListener(v->RootConnections.choose(this,this::render));add(body,connection,-2);gap(body,12);}
   step("5. Device checks",busy?stage:verified?"Folder, root access and live restore are ready.":"Press Run checks to test root, folder access and a full restore using a disposable app.",verified);
   add(body,label("The checks temporarily install Raven Restore Check, verify backup, rollback, reinstall, data and file permissions, then remove it. Your other apps and backup ZIPs are not changed. Keep the device unlocked until setup finishes.",13,muted),-2);gap(body,8);
   actions=column();gap(root,8);add(root,actions,-2);
@@ -103,7 +103,13 @@ public final class SetupActivity extends Activity {
   if(code==STORAGE&&!Environment.isExternalStorageManager()){requested=false;flow.edit().putBoolean("requested",false).apply();error="Storage access was not enabled. Tap Allow storage access and enable it on Android's settings page.";render();}
   if(code==HELPER){error=helperInstalled()?"The test app is still installed. Remove Raven Restore Check to retry setup.":"Test app removed. Retry the checks to finish setup.";render();}
  }
- void stylePopup(AlertDialog popup){popup.getWindow().setBackgroundDrawable(shape(card,22));for(int which:new int[]{-1,-2,-3}){Button button=popup.getButton(which);if(button!=null)button.setTextColor(AppearanceColors.readable(accent,card));}}
+ AlertDialog.Builder dialog(){return new AlertDialog.Builder(this){@Override public AlertDialog create(){AlertDialog popup=super.create();popup.setOnShowListener(ignored->stylePopup(popup));return popup;}};}
+ void tintChoices(View view){
+  if(view instanceof Switch)AppearanceWidgets.styleSwitch((Switch)view,bg,secondary,accent);
+  if(view instanceof CheckedTextView)((CheckedTextView)view).setCheckMarkTintList(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{AppearanceColors.readable(accent,card),muted}));
+  if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)tintChoices(group.getChildAt(i));group.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener(){public void onChildViewAdded(View parent,View child){tintChoices(child);}public void onChildViewRemoved(View parent,View child){}});}
+ }
+ void stylePopup(AlertDialog popup){tintChoices(popup.getWindow().getDecorView());GradientDrawable frame=shape(card,22);frame.setStroke(dp(1),accent);popup.getWindow().setBackgroundDrawable(frame);for(int which:new int[]{-1,-2,-3}){Button button=popup.getButton(which);if(button!=null)button.setTextColor(AppearanceColors.readable(accent,card));}}
  void showTesting(){
   LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(24),dp(16),dp(24),dp(24));
   ProgressBar spinner=new ProgressBar(this);spinner.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(AppearanceColors.readable(accent,card)));row.addView(spinner,new LinearLayout.LayoutParams(dp(32),dp(32)));

@@ -81,6 +81,14 @@ try {
  $manifest = if ($isApp) { Join-Path $project 'AndroidManifest.xml' } else { Join-Path $project "tests/device/fixtures/$Target/AndroidManifest.xml" }
  if (!$isSplit) {
   $sources = if ($isApp) { @(Get-ChildItem -LiteralPath (Join-Path $project 'src') -Recurse -Filter *.java | ForEach-Object FullName) } else { @(Join-Path $project 'tests/device/fixtures/Seed.java') }
+  if ($isApp) {
+   try { $eastern = [TimeZoneInfo]::FindSystemTimeZoneById('Eastern Standard Time') }
+   catch { $eastern = [TimeZoneInfo]::FindSystemTimeZoneById('America/New_York') }
+   $buildDate = [TimeZoneInfo]::ConvertTimeFromUtc([DateTime]::UtcNow,$eastern).ToString('yyyy-MM-dd',[Globalization.CultureInfo]::InvariantCulture)
+   $metadata = Join-Path $build 'BuildInfo.java'
+   [IO.File]::WriteAllText($metadata,('package dev.raven.backup; final class BuildInfo { static final String BUILD_DATE="'+$buildDate+'"; }'),[Text.UTF8Encoding]::new($false))
+   $sources += $metadata
+  }
   $compileArguments = @('-encoding','UTF-8','-source','8','-target','8','-classpath',($platform+$(if($libraries.Count){';'+($libraries -join ';')}else{''})),'-d',(Join-Path $build 'classes')) + $sources
   Invoke-RavenTool -Program (Join-Path $javaBin 'javac.exe') -ToolArguments $compileArguments
  }

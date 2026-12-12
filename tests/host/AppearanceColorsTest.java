@@ -11,6 +11,7 @@ public final class AppearanceColorsTest {
   }
   java.util.Set<Integer> presets=new java.util.HashSet<>();
   if(AppearanceColors.OTHER_APP_ACCENTS.length!=AppearanceColors.OTHER_APP_NAMES.length)throw new AssertionError("Preset labels");
+  if(AppearanceColors.OTHER_APP_ACCENTS.length!=6||AppearanceColors.OTHER_APP_ACCENTS[5]!=0xff00BCD4)throw new AssertionError("Sixth shared cyan preset");
   for(int color:AppearanceColors.OTHER_APP_ACCENTS)if(color==AppearanceColors.DEFAULT_ACCENT||!presets.add(color))throw new AssertionError("Preset must be a distinct other-app identity");
   System.out.println("PASS "+count+" accent colors across all six light/dark surfaces; distinct other-app presets");
  }

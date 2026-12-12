@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.2 — visible toggle tracks and shared picker (December 12, 2026)
+
+- Restore visible native themed toggle tracks while retaining the approved neutral/off and accent/on thumbs.
+- Add shared cyan `#00BCD4` after the five other standalone Raven defaults.
+- Show bare preset circles and text-only Cancel/Default/Apply actions; preserve action placement and touch targets.
+- Verify off/on/disabled Light/Dark controls, both picker orientations and cyan/Default/Cancel/Apply on the approved Odin 3 candidate. Preserve existing settings and leave backup/restore engines unchanged.
+
 ## 1.8.1 — shared Raven appearance (December 12, 2026)
 
 - Keep the sidebar full-height in portrait and landscape with safe system-bar/content insets and top branding.

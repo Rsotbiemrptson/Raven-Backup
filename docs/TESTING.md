@@ -1,6 +1,10 @@
 # Validation and development testing
 
-## Unreleased 1.8.1 appearance candidate — December 12, 2026
+## Version 1.8.2 toggle/picker acceptance — December 12, 2026
+
+The installed Odin 3/Android 15 candidate (code 40, SHA-256 `c2b3764f0281007c916db3773b43dbf6d35847d82f7b35a96ccad2aa9ea52a68`) passed focused checks for restored native themed tracks in off/on/disabled Light/Dark states, six presets including cyan, bare preset circles, text-only action styling, portrait/landscape fit and cyan/Default/Cancel/Apply behavior. Original appearance and device theme/rotation settings were restored. Foreground-app guards were used after testing resumed; earlier captures of another app are excluded from evidence. No functional backup/restore or scheduling regression was run, and the owner approved this exact artifact for publication. The sixth preset question is resolved by cyan; the separate shared icon-template work is outside this toggle/picker patch.
+
+## Version 1.8.1 appearance acceptance — December 12, 2026
 
 Visual smoke checks were completed on the Odin 3 (Android 15, 1080 x 1920, density 369) on December 12. The installed 1.8.1/code 39 APK matched SHA-256 `7745596c6df3497c798963fc31b808aba88fcd8b07c2ef744c80b1a87fce12e6`. Portrait/landscape Backup, Restore, Settings, menu, picker and About were checked, including Light/Dark, Follow system, custom accent, numeric input and keyboard behavior. Search-field tint, portrait utility-label clipping and picker footer clipping with the keyboard were found and corrected before retesting. This is visual evidence only; the earlier 1.8.0 functional acceptance does not automatically apply to 1.8.1. No live backup/restore, deletion or setup checks were run.
 

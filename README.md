@@ -33,7 +33,7 @@ Raven Backup is an experimental Android app for backing up user-app private data
 - Keep manual backups/restores running with the screen off using an ongoing notification and CPU wake lock, subject to Android background limits. Progress names the current app and its position in the batch.
 - Back up eligible system-app data without APKs. An off-by-default system-app migration option permits app-version or firmware differences after confirmation; the same model, package, ownership and signing identity remain required. Persistent apps that cannot stay stopped, including tested Odin 3 Game Assistant, are refused.
 - Schedule approximate daily/weekly backups with charging/idle options and optional Android battery-optimization exemption.
-- Use a full-height sidebar in portrait and landscape, matching card/sidebar surfaces and accent selection toggles. Choose **Dark mode** or **Follow system** in Theme; customize the accent with a wheel, RGB sliders/numeric fields, hex input and five other Raven defaults plus shared cyan `#00BCD4`. Presets are bare circles and picker actions are text-only. Toggle tracks use their visible themed treatment. **Cancel** discards the draft; **Default** selects Backup green; **Apply** saves it.
+- Use a shared 168 dp full-height sidebar in portrait and landscape, with the transparent icon left of the title, matching card/sidebar surfaces and accent selection toggles. Choose **Dark mode** or **Follow system** in Theme; customize the accent with a wheel, RGB sliders/numeric fields, hex input and five other Raven defaults plus shared cyan `#00BCD4`. Presets are bare circles and picker actions are text-only. Toggle tracks use their visible themed treatment. **Cancel** discards the draft; **Default** selects Backup green; **Apply** saves it.
 - Enable explicit signature or version overrides under Restore preferences for data-only restore to an installed app with the same package ID. Raven keeps the installed APK and creates a recovery copy.
 - Open **Settings**, **About** and **Report an issue** from the three-dot menu. Issue reports open on GitHub with the app version filled in. The collapsed **Advanced** card uses two buttons per row with short descriptions and contains **Rerun Guided Setup**, backup verification, root-access testing, interrupted-restore recovery and restore rehearsal. First-launch checks start only when **Run checks** is pressed. Setup tests the device and folder without scanning existing backups. Payload validation finishes before an app’s data is replaced; failed backups are flagged with reasons and can be selected for confirmed deletion. A full library scan is available on demand in Advanced.
 
@@ -50,7 +50,7 @@ The app uses Java and Android framework APIs without a Gradle dependency graph. 
 - `src/`, `res/`, `AndroidManifest.xml`: app source and resources.
 - `build.ps1`: portable app/fixture build script.
 - `tests/`: host checks, Android test helper and disposable fixture source.
-- `releases/v1.8.3/`: the current signed APK and checksum.
+- `releases/v1.8.4/`: the current signed APK and checksum.
 - `docs/`: installation, removal, usage, build and validation notes.
 
 ## License and contributions

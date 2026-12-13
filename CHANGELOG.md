@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.4 — uniform sidebar (December 13, 2026)
+
+- Use the shared 168 dp sidebar in portrait and landscape, with safe edge insets added separately.
+- Place the 40 dp transparent icon left of the two-line Raven / Backup title, with an 8 dp gap and 18 sp bold Roboto type.
+- Reserve the common 72 dp brand area and apply the shared larger-font width rule.
+- Owner approved the installed candidate in portrait and landscape. Backup/restore behavior is unchanged; broader regression and accessibility-scale testing were not rerun.
+
 ## 1.8.3 — transparent in-app artwork (December 12, 2026)
 
 - Use the approved Raven master with Backup green and the Backup box symbol.

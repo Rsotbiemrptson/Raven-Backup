@@ -118,13 +118,15 @@ public class MainActivity extends Activity {
  @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putString("section",section);out.putBoolean("selectedOnly",selectedOnly);out.putStringArrayList("selectedBackups",new ArrayList<>(selectedBackups));out.putStringArrayList("selected",new ArrayList<>(selected));}
  ImageView appIcon(){ImageView image=new ImageView(this);image.setImageResource(getResources().getIdentifier("raven_in_app","drawable",getPackageName()));image.setScaleType(ImageView.ScaleType.FIT_CENTER);image.setContentDescription("Raven Backup");return image;}
  void buildShell(){navigation.clear();
-  boolean landscape=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
   LinearLayout root=row();root.setGravity(Gravity.TOP);root.setBackgroundColor(BG);setContentView(root);
-  final int railWidth=landscape?148:112;
+  // Shared family width, including space for the longest Raven title at larger font scales.
+  final int titleWidth=Math.max(96,(int)Math.ceil((83.31f*getResources().getConfiguration().fontScale+8)/8)*8);
+  final int railWidth=72+titleWidth;
   nav=column();nav.setBackgroundColor(SURFACE);add(root,nav,railWidth,-1);
-  LinearLayout brandRow=landscape?row():column();brandRow.setGravity(Gravity.CENTER);add(brandRow,appIcon(),40,40);
-  TextView brand=text("Raven\nBackup",landscape?18:16,TEXT);brand.setTypeface(null,Typeface.BOLD);brand.setMaxLines(3);brand.setGravity(Gravity.CENTER);brand.setPadding(landscape?dp(6):0,landscape?0:dp(8),0,0);
-  if(landscape)brandRow.addView(brand,new LinearLayout.LayoutParams(0,-2,1));else add(brandRow,brand,-1,-2);
+  LinearLayout brandRow=row();brandRow.setGravity(Gravity.LEFT|Gravity.CENTER_VERTICAL);add(brandRow,appIcon(),40,40);
+  TextView brand=text("Raven\nBackup",18,TEXT);brand.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));brand.setMaxLines(3);brand.setGravity(Gravity.LEFT|Gravity.CENTER_VERTICAL);brand.setIncludeFontPadding(false);
+  int brandLineHeight=Math.round(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,24,getResources().getDisplayMetrics()));brand.setLineHeight(brandLineHeight);brandRow.setMinimumHeight(Math.max(dp(72),3*brandLineHeight));
+  LinearLayout.LayoutParams brandParams=new LinearLayout.LayoutParams(dp(titleWidth),-2);brandParams.setMargins(dp(8),0,0,0);brandRow.addView(brand,brandParams);
   add(nav,brandRow,-1,-2);gap(nav,24);
   page=column();root.addView(page,new LinearLayout.LayoutParams(0,-1,1));
   // Inset controls, never the full-height sidebar/background. Include cutouts and IME.

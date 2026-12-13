@@ -1,5 +1,9 @@
 # Validation and development testing
 
+## Version 1.8.4 sidebar acceptance — December 13, 2026
+
+The owner reviewed the installed Odin 3/Android 15 candidate in portrait and landscape and approved publication. Version 1.8.4/code 42 and installed APK SHA-256 `803bd097c522d308690e8b3750bdc9eaeb7a3dc283fa49d845f8c092b2548885` matched the signed build during installation. The sidebar now uses the shared width, horizontal transparent icon/title, common typography and brand-row height. This records owner visual acceptance only. Light/Dark permutations, accessibility font scaling, other devices and full functional backup/restore suites were not rerun for this layout patch. Shared font-scale calculations are implemented but need actual Android fit verification at larger text settings. Version 1.8.2 remains the tested local rollback; untested 1.8.3 does not replace it.
+
 ## Version 1.8.3 icon update — December 12, 2026
 
 Runtime/device appearance and functional testing were explicitly skipped at the owner's request. This release is a visual-only artwork/resource change. Static composition checks preserve the approved Raven pixels outside the feather and symbol regions and confirm genuine transparent background areas. The APK was built, signature-verified and installed with file/version integrity verification. Installation integrity is not runtime acceptance. Previous 1.8.2 visual evidence remains historical and does not establish 1.8.3 acceptance; 1.8.2 is retained as the tested local rollback.

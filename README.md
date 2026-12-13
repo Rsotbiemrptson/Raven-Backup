@@ -10,6 +10,8 @@ Raven Backup is an experimental Android app for backing up user-app private data
 
 ## What it does
 
+- Use transparent Raven artwork in the sidebar, About and guided setup, with the approved solid rounded tile retained for the launcher and repository icon.
+
 - Show transfer stages, bytes, speed and estimated time when a size is known; preview replaced folders and conservative restore-space requirements.
 - Optionally verify each completed archive and show its last-verified date. Optional retention keeps the newest chosen number per app only after a new backup passes full verification; recovery, locked and unrecognized files are kept.
 - Optionally password-encrypt independent full backups as `.rbk` files. **Remember password on this device** defaults off; encrypted schedules require it. Password/schedule reminders explain the choice. Existing plaintext ZIPs remain readable. See [Encryption](docs/ENCRYPTION.md).
@@ -48,7 +50,7 @@ The app uses Java and Android framework APIs without a Gradle dependency graph. 
 - `src/`, `res/`, `AndroidManifest.xml`: app source and resources.
 - `build.ps1`: portable app/fixture build script.
 - `tests/`: host checks, Android test helper and disposable fixture source.
-- `releases/v1.8.2/`: the current signed APK and checksum.
+- `releases/v1.8.3/`: the current signed APK and checksum.
 - `docs/`: installation, removal, usage, build and validation notes.
 
 ## License and contributions

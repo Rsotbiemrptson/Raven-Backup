@@ -116,7 +116,7 @@ public class MainActivity extends Activity {
   AlertDialog popup=dialog().setTitle("Accent color").setView(outer).create();holder[0]=popup;popup.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN|WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);outer.setFocusableInTouchMode(true);outer.requestFocus();popup.show();popup.getWindow().setLayout(popupWidth,-2);
  }
  @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putString("section",section);out.putBoolean("selectedOnly",selectedOnly);out.putStringArrayList("selectedBackups",new ArrayList<>(selectedBackups));out.putStringArrayList("selected",new ArrayList<>(selected));}
- ImageView appIcon(){ImageView image=new ImageView(this);try{image.setImageDrawable(getPackageManager().getApplicationIcon(getPackageName()));}catch(Exception ignored){}image.setContentDescription("Raven Backup");return image;}
+ ImageView appIcon(){ImageView image=new ImageView(this);image.setImageResource(getResources().getIdentifier("raven_in_app","drawable",getPackageName()));image.setScaleType(ImageView.ScaleType.FIT_CENTER);image.setContentDescription("Raven Backup");return image;}
  void buildShell(){navigation.clear();
   boolean landscape=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
   LinearLayout root=row();root.setGravity(Gravity.TOP);root.setBackgroundColor(BG);setContentView(root);

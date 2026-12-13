@@ -88,3 +88,7 @@ Settings-transfer parser checks are separate from the thirteen host suites (incl
 ## Pinned dependencies
 
 The `libs/` directory contains pinned Google Tink Android 1.24.0 and Gson 2.13.2 JARs, dependency hashes and Apache-2.0 notices. These are required rebuild inputs. The build verifies their hashes, includes all produced DEX files and needs no network download. Keep `res/raw/third_party_notices.txt` and the libraries in source archives. Host checks include authenticated streaming, malformed/truncated ciphertext, seekable ZIP/ZIP64 parsing, retention policy and progress calculations. `BackupCryptoLargeTest` is a separate optional 4.125 GiB ciphertext test and takes an output pathname.
+
+## Artwork inputs
+
+Precomposed PNG resources are included and require no image tooling for an app build. Optional `python artwork/compose.py` regenerates them with Pillow from the included approved layers; see [Artwork](../artwork/README.md). The shared template is not an external build dependency.

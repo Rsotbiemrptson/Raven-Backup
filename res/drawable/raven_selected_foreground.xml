@@ -1,3 +1,3 @@
 <inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="16.67%">
- <bitmap android:src="@drawable/raven_selected" android:gravity="fill"/>
+ <bitmap android:src="@drawable/raven_in_app" android:gravity="fill"/>
 </inset>

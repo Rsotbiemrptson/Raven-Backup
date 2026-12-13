@@ -53,7 +53,7 @@ public final class SetupActivity extends Activity {
  void render(){
   if(isFinishing()||isDestroyed())return;
   LinearLayout root=column();root.setPadding(dp(22),dp(16),dp(22),dp(12));root.setBackgroundColor(bg);setContentView(root);
-  LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);ImageView icon=new ImageView(this);icon.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));icon.setContentDescription("Raven Backup");header.addView(icon,new LinearLayout.LayoutParams(dp(42),dp(42)));
+  LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);ImageView icon=new ImageView(this);icon.setImageResource(getResources().getIdentifier("raven_in_app","drawable",getPackageName()));icon.setScaleType(ImageView.ScaleType.FIT_CENTER);icon.setContentDescription("Raven Backup");header.addView(icon,new LinearLayout.LayoutParams(dp(42),dp(42)));
   TextView title=label(checksReady(this)?"Setup complete":"Raven Backup setup",25,text);title.setTypeface(null,Typeface.BOLD);title.setPadding(dp(12),0,0,0);header.addView(title);add(root,header,-2);gap(root,12);
   ScrollView scroll=new ScrollView(this);scroll.setFillViewport(false);body=column();scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
   boolean folderReady=hasFolder(this,tree),storage=Environment.isExternalStorageManager(),verified=checksReady(this),sizes=BackupEngine.canReadSizes(this);

@@ -1,5 +1,9 @@
 # Validation and development testing
 
+## Version 1.8.3 icon update — December 12, 2026
+
+Runtime/device appearance and functional testing were explicitly skipped at the owner's request. This release is a visual-only artwork/resource change. Static composition checks preserve the approved Raven pixels outside the feather and symbol regions and confirm genuine transparent background areas. The APK was built, signature-verified and installed with file/version integrity verification. Installation integrity is not runtime acceptance. Previous 1.8.2 visual evidence remains historical and does not establish 1.8.3 acceptance; 1.8.2 is retained as the tested local rollback.
+
 ## Version 1.8.2 toggle/picker acceptance — December 12, 2026
 
 The installed Odin 3/Android 15 candidate (code 40, SHA-256 `c2b3764f0281007c916db3773b43dbf6d35847d82f7b35a96ccad2aa9ea52a68`) passed focused checks for restored native themed tracks in off/on/disabled Light/Dark states, six presets including cyan, bare preset circles, text-only action styling, portrait/landscape fit and cyan/Default/Cancel/Apply behavior. Original appearance and device theme/rotation settings were restored. Foreground-app guards were used after testing resumed; earlier captures of another app are excluded from evidence. No functional backup/restore or scheduling regression was run, and the owner approved this exact artifact for publication. The sixth preset question is resolved by cyan; the separate shared icon-template work is outside this toggle/picker patch.

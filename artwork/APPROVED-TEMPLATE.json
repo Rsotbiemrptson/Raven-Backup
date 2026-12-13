@@ -1,0 +1,55 @@
+{
+  "approved": "December 12, 2026",
+  "accent": "#64C895",
+  "canvas": [
+    1254,
+    1254
+  ],
+  "symbolBox": [
+    515,
+    710,
+    855,
+    990
+  ],
+  "symbolActualBounds": [
+    522,
+    710,
+    849,
+    990
+  ],
+  "templateFileHashes": [
+    {
+      "Path": "Inputs\\backup-reference.png",
+      "SHA256": "1eef96520d401df26972c2e5d085e092deba4aed7bdc198238b7ff80e52724ab"
+    },
+    {
+      "Path": "Layers\\solid-rounded-tile.png",
+      "SHA256": "505f7b182a1cc9e4e1f9d7b6f5dfee832be85ab46c6ef9f27f7b0b41a08a0cce"
+    },
+    {
+      "Path": "Layers\\raven-cutout.png",
+      "SHA256": "1fc4d586c4d30222ba5fe86304c04daf1358ad17ee6fc07bda9da64c4b524fbf"
+    },
+    {
+      "Path": "Layers\\feather-mask.png",
+      "SHA256": "a8d3832a5166f5c79825fdafe0714816037f2d9c4a1dbb41b62e8240540da55d"
+    },
+    {
+      "Path": "Layers\\raven-locked-solid.png",
+      "SHA256": "6dc5fbab7e13b4b974dc0ef6f6727c618d6161ee631e0ff3b69857199b5273a0"
+    },
+    {
+      "Path": "Preview\\template-green.png",
+      "SHA256": "b212370d9b1a7e1cb9f55d37c090dae7db63f28c629c3b1a89043d027893d5e2"
+    },
+    {
+      "Path": "Preview\\template-cyan.png",
+      "SHA256": "32318e3ca80082900e30b19c8c904c0693249ff63b53e09acbaa8f606eb492f2"
+    },
+    {
+      "Path": "Build-Template.ps1",
+      "SHA256": "d8bc9a3a1bef010edde2dbf49813c3aeb7b5b70d9affca85e2b0fb40f0dae6aa"
+    }
+  ],
+  "composition": "Transparent original Backup box below pinned Raven. Feather green/shading copied from approved green proof through feather mask. No Raven rescale or reposition."
+}

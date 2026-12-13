@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.3 — transparent in-app artwork (December 12, 2026)
+
+- Use the approved Raven master with Backup green and the Backup box symbol.
+- Show genuine transparent artwork in sidebar, About and guided setup; retain the solid rounded charcoal launcher/repository tile.
+- Preserve existing appearance settings and backup/restore engines. Runtime testing was skipped at the owner's request; build, signature and installation integrity were checked.
+
 ## 1.8.2 — visible toggle tracks and shared picker (December 12, 2026)
 
 - Restore visible native themed toggle tracks while retaining the approved neutral/off and accent/on thumbs.
